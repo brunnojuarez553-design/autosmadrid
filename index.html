@@ -766,7 +766,23 @@
   }
 
   /* ─── PROCESS ─── */
-  .process { background: var(--black); }
+  .process {
+    background: var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .process::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://res.cloudinary.com/dvvuwigmy/image/upload/v1780670830/IMG_7309_kdwv73.jpg');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.12;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .process .container { position: relative; z-index: 1; }
   .process-steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -961,7 +977,7 @@
   .g8 { background: linear-gradient(135deg, #0d0d0d, #111); }
 
   /* ─── LOCATION ─── */
-  .location { background: var(--dark); position: relative; }
+  .location { background: var(--dark); position: relative; overflow: hidden; }
   .location::before { content: ""; position: absolute; inset: 0; background: url("https://res.cloudinary.com/dvvuwigmy/image/upload/v1780670830/IMG_7309_kdwv73.jpg") center/cover no-repeat; opacity: 0.18; z-index: 0; pointer-events: none; }
   .location > * { position: relative; z-index: 1; }
   .location-grid {
@@ -1019,6 +1035,9 @@
     overflow: hidden;
     aspect-ratio: 16/10;
     position: relative;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .map-placeholder iframe {
     width: 100%;
@@ -1026,6 +1045,7 @@
     border: none;
     filter: grayscale(1) invert(0.9) contrast(1.1);
     opacity: 0.7;
+    display: block;
   }
   .map-overlay-btn {
     position: absolute;
@@ -1553,8 +1573,9 @@
   }
   .nosotros-img {
     width: 100%;
-    aspect-ratio: 4/5;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: unset;
+    object-fit: contain;
     border-radius: 2px;
     display: block;
     filter: brightness(0.92);
@@ -1784,7 +1805,7 @@
     .contact-icon { width: 36px; height: 36px; }
     .contact-label { font-size: 10px; }
     .contact-value { font-size: 14px; }
-    .map-placeholder { height: 260px; border-radius: 4px; overflow: hidden; }
+    .map-placeholder { height: 260px; border-radius: 4px; overflow: hidden; width: 100%; max-width: 100%; }
 
     /* ── CTA FINAL ── */
     .cta-final { padding: 60px 20px; }
